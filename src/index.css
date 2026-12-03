@@ -113,7 +113,6 @@ html[data-theme='light'] {
     radial-gradient(ellipse at 29% 24%, rgb(var(--ultramarine-rgb) / .09), transparent 38%),
     radial-gradient(ellipse at 73% 68%, rgb(var(--lavender-rgb) / .07), transparent 42%);
   content: '';
-  animation: ambient-drift 26s ease-in-out infinite alternate;
   pointer-events: none;
 }
 
@@ -652,7 +651,6 @@ html[data-theme='light'] {
 .totem-slider__tile--front {
   isolation: isolate;
   box-shadow: 0 35px 70px rgb(0 0 0 / .34);
-  animation: totem-card-float 5s ease-in-out infinite;
 }
 
 .totem-slider__tile--front::after {
@@ -668,7 +666,6 @@ html[data-theme='light'] {
   width: 100%;
   height: 100%;
   display: block;
-  animation: totem-art-drift 14s ease-in-out infinite alternate;
 }
 
 .totem-slider__tile--front img {
@@ -1366,26 +1363,6 @@ html[data-theme='light'] .bg-gothic-950\/80 {
   to { opacity: 1; transform: translateY(0) rotateY(0) scale(1); }
 }
 
-@keyframes totem-card-float {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-5px); }
-}
-
-@keyframes totem-art-drift {
-  from { transform: scale(1.035) translate3d(-.35%, -.35%, 0); }
-  to { transform: scale(1.055) translate3d(.35%, .35%, 0); }
-}
-
-@keyframes ambient-drift {
-  from { transform: translate3d(-1.2%, -.5%, 0) scale(1); }
-  to { transform: translate3d(1.2%, .8%, 0) scale(1.035); }
-}
-
-@keyframes sigil-breathe {
-  from { transform: rotate(-8deg) scale(1); }
-  to { transform: rotate(4deg) scale(1.035); }
-}
-
 @keyframes artwork-reveal {
   from { opacity: 0; }
   to { opacity: 1; }
@@ -1719,13 +1696,6 @@ html[data-theme='light'] .bg-gothic-950\/80 {
     scroll-behavior: auto !important;
   }
 
-  .app-shell::after,
-  .boss-profile__vitality-line span,
-  .totem-slider__tile--front,
-  .totem-slider__tile--front picture {
-    animation: none !important;
-  }
-
   .totem-slider__tile--front img {
     transition-duration: .01ms !important;
   }
@@ -1909,7 +1879,6 @@ html[data-theme='light'] .bg-gothic-950\/80 {
     linear-gradient(145deg, rgb(var(--surface-rgb) / .55), transparent 65%);
   content: '';
   transform: rotate(-8deg);
-  animation: sigil-breathe 16s ease-in-out infinite alternate;
 }
 
 .page-hero__orbit {
@@ -3981,7 +3950,6 @@ figure.item-artwork.item-artwork--unavailable figcaption {
   background: transparent;
   box-shadow: none;
   transform-style: preserve-3d;
-  will-change: transform, opacity;
 }
 
 .boss-profile__portrait.item-artwork--image {
@@ -3990,7 +3958,6 @@ figure.item-artwork.item-artwork--unavailable figcaption {
 
 .boss-profile__portrait img {
   filter: drop-shadow(0 22px 30px rgb(0 0 0 / .55));
-  will-change: filter, transform;
 }
 
 .boss-profile__portrait.item-artwork--image figcaption {
@@ -4117,8 +4084,7 @@ figure.item-artwork.item-artwork--unavailable figcaption {
   inset: 0;
   background: linear-gradient(90deg, rgb(var(--burgundy-rgb)), rgb(var(--ember-rgb)), rgb(var(--lavender-rgb)));
   box-shadow: 0 0 14px rgb(var(--ember-rgb) / .5);
-  transform: translateX(-101%);
-  animation: boss-vitality-sweep 4.2s var(--ease-out) infinite;
+  transform: translateX(0);
 }
 
 .boss-profile__summary {
@@ -4446,11 +4412,6 @@ figure.item-artwork.item-artwork--unavailable figcaption {
   margin: 9px 0 0;
   color: rgb(var(--muted-rgb));
   font: 10px/1.75 var(--font-body);
-}
-
-@keyframes boss-vitality-sweep {
-  0%, 15% { transform: translateX(-101%); }
-  75%, 100% { transform: translateX(101%); }
 }
 
 @media (max-width: 900px) {

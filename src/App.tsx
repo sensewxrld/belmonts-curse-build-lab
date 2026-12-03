@@ -212,9 +212,16 @@ export const App: React.FC = () => {
       const raf = (time: number) => {
         if (lenisRef.current !== lenis) return;
         lenis.raf(time * 1000);
+        if (!lenis.isScrolling && lenisRaf) {
+          gsap.ticker.remove(lenisRaf);
+          lenisRaf = null;
+        }
       };
-      lenisRaf = raf;
-      gsap.ticker.add(raf);
+      lenis.on('virtual-scroll', () => {
+        if (lenisRaf) return;
+        lenisRaf = raf;
+        gsap.ticker.add(raf);
+      });
       ScrollTrigger.refresh();
     };
 

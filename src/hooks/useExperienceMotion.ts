@@ -187,18 +187,6 @@ export const useExperienceMotion = (
           });
         });
 
-        const relicFrames = page.querySelectorAll<HTMLElement>('.item-artwork--relic');
-        if (relicFrames.length) {
-          gsap.set(relicFrames, { '--relic-float-y': '0px' });
-          gsap.to(relicFrames, {
-            '--relic-float-y': '-4px',
-            duration: 3.8,
-            stagger: 0.16,
-            repeat: -1,
-            yoyo: true,
-            ease: 'sine.inOut'
-          });
-        }
       }, page);
 
       const dynamicContexts: Array<() => void> = [];

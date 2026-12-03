@@ -98,7 +98,6 @@ export const BossGuide: React.FC<BossGuideProps> = ({ onLoadBossCounterBuild }) 
     media.add('(prefers-reduced-motion: no-preference)', () => {
       const portrait = profile.querySelector<HTMLElement>('.boss-profile__portrait');
       const image = profile.querySelector<HTMLElement>('.boss-profile__portrait img');
-      const aura = profile.querySelector<HTMLElement>('.boss-profile__aura');
       const backdrop = profile.querySelector<HTMLElement>('.boss-profile__backdrop');
       const details = profile.querySelectorAll<HTMLElement>('.boss-profile__intro-item');
       const revealSections = profile.querySelectorAll<HTMLElement>('.boss-profile__scroll-reveal');
@@ -130,13 +129,6 @@ export const BossGuide: React.FC<BossGuideProps> = ({ onLoadBossCounterBuild }) 
           duration: 0.78,
           clearProps: 'opacity,visibility,transform'
         }, '-=0.28');
-        gsap.to(portrait, {
-          y: -7,
-          duration: 4.2,
-          repeat: -1,
-          yoyo: true,
-          ease: 'sine.inOut'
-        });
       }
 
       if (image) {
@@ -155,15 +147,6 @@ export const BossGuide: React.FC<BossGuideProps> = ({ onLoadBossCounterBuild }) 
           stagger: 0.07,
           clearProps: 'opacity,visibility,transform'
         }, '-=0.58');
-      }
-
-      if (aura) {
-        gsap.to(aura, {
-          rotation: 360,
-          duration: 38,
-          repeat: -1,
-          ease: 'none'
-        });
       }
 
       if (backdrop) {
